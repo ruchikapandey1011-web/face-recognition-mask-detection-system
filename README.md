@@ -4,7 +4,7 @@
 Ruchika Pandey
 
 GitHub Repository:  
-https://github.com/Sambit23w/face-recognition-mask-detection-system
+https://github.com/ruchikapandey1011-web/face-recognition-mask-detection-system
 
 ---
 
@@ -195,7 +195,7 @@ git --version
 # Step 4 — Clone Repository
 
 ```bash
-git clone https://github.com/Sambit23w/face-recognition-mask-detection-system.git
+git clone https://github.com/ruchikapandey1011-web/face-recognition-mask-detection-system.git
 ```
 
 ---
@@ -504,4 +504,4 @@ This project is developed for:
 Ruchika Pandey
 
 GitHub:  
-https://github.com/Sambit23w
+https://github.com/ruchikapandey1011-web
