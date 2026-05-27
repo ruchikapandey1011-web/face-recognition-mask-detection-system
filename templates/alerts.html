@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Unknown Person Alerts</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+
+        body {
+
+            background: linear-gradient(
+                135deg,
+                #0f172a,
+                #1e293b,
+                #111827
+            );
+
+            min-height: 100vh;
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .main-title {
+
+            font-size: 45px;
+
+            font-weight: bold;
+
+            color: #ef4444;
+        }
+
+        .subtitle {
+
+            color: #cbd5e1;
+
+            font-size: 18px;
+        }
+
+        .alert-card {
+
+            background: rgba(255,255,255,0.08);
+
+            backdrop-filter: blur(10px);
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            box-shadow: 0px 8px 30px rgba(0,0,0,0.4);
+        }
+
+        .table-responsive {
+
+            max-height: 650px;
+
+            overflow-y: auto;
+
+            border-radius: 15px;
+        }
+
+        .table {
+
+            border-radius: 15px;
+
+            overflow: hidden;
+        }
+
+        .table thead {
+
+            background: #dc2626;
+
+            color: white;
+        }
+
+        thead th {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 10;
+
+            background: #dc2626 !important;
+        }
+
+        .table tbody tr {
+
+            transition: 0.3s;
+        }
+
+        .table tbody tr:hover {
+
+            background: rgba(255,255,255,0.08);
+        }
+
+        .table td,
+        .table th {
+
+            vertical-align: middle;
+
+            padding: 18px;
+        }
+
+        .alert-image {
+
+            width: 220px;
+
+            height: 140px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            border: 3px solid #ef4444;
+
+            transition: 0.3s;
+
+            box-shadow: 0px 5px 20px rgba(239,68,68,0.4);
+        }
+
+        .alert-image:hover {
+
+            transform: scale(1.05);
+
+            box-shadow: 0px 8px 30px rgba(239,68,68,0.6);
+        }
+
+        .alert-badge {
+
+            background: linear-gradient(
+                135deg,
+                #ef4444,
+                #b91c1c
+            );
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+        .back-btn {
+
+            padding: 12px 28px;
+
+            border-radius: 12px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+
+            transform: scale(1.05);
+        }
+
+        .stats-card {
+
+            background: linear-gradient(
+                135deg,
+                #dc2626,
+                #991b1b
+            );
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: white;
+
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.4);
+
+            margin-bottom: 30px;
+        }
+
+        .stats-icon {
+
+            font-size: 40px;
+
+            margin-bottom: 10px;
+        }
+
+        .stats-number {
+
+            font-size: 50px;
+
+            font-weight: bold;
+        }
+
+        .stats-label {
+
+            font-size: 18px;
+        }
+
+        ::-webkit-scrollbar {
+
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+
+            background: #1e293b;
+
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+
+            background: #ef4444;
+
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+
+            background: #dc2626;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="main-title">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            Unknown Person Alerts
+
+        </h1>
+
+        <p class="subtitle">
+
+            AI Surveillance Security Monitoring System
+
+        </p>
+
+    </div>
+
+    <div class="stats-card">
+
+        <div class="stats-icon">
+
+            <i class="fa-solid fa-user-secret"></i>
+
+        </div>
+
+        <div class="stats-number">
+
+            {{ alerts|length }}
+
+        </div>
+
+        <div class="stats-label">
+
+            Total Unknown Alerts
+
+        </div>
+
+    </div>
+
+    <div class="alert-card">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            <i class="fa-solid fa-hashtag"></i>
+                            ID
+                        </th>
+
+                        <th>
+                            <i class="fa-solid fa-camera"></i>
+                            Screenshot
+                        </th>
+
+                        <th>
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            Alert Status
+                        </th>
+
+                        <th>
+                            <i class="fa-solid fa-clock"></i>
+                            Detected At
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for alert in alerts %}
+
+                    <tr>
+
+                        <td>
+
+                            <strong>
+
+                                {{ alert.id }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <img
+                                src="/{{ alert.image_path }}"
+                                alt="Screenshot"
+                                class="alert-image"
+                            >
+
+                        </td>
+
+                        <td>
+
+                            <span class="alert-badge">
+
+                                Unknown Person Detected
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {{ alert.detected_at }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+
+        <a
+            href="/"
+            class="btn btn-primary back-btn"
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    setInterval(function() {
+
+        location.reload();
+
+    }, 5000);
+
+</script>
+
+</body>
+
+</html>

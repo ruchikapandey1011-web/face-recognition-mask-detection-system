@@ -1,7 +1,7 @@
 # Face Recognition + Mask Detection System
 
 ## Developed By
-Sambit Pattanaik
+Ruchika Pandey
 
 GitHub Repository:  
 https://github.com/Sambit23w/face-recognition-mask-detection-system
@@ -501,7 +501,7 @@ This project is developed for:
 
 # Author
 
-Sambit Pattanaik
+Ruchika Pandey
 
 GitHub:  
 https://github.com/Sambit23w
